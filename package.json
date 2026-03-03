@@ -1,0 +1,33 @@
+{
+  "name": "salt-messenger",
+  "version": "1.0.0",
+  "description": "SALT Messenger — Bliss Desktop",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build-win": "electron-builder --win",
+    "build-mac": "electron-builder --mac",
+    "build-linux": "electron-builder --linux"
+  },
+  "build": {
+    "appId": "com.salt.messenger",
+    "productName": "SALT Messenger",
+    "files": ["**/*"],
+    "publish": {
+      "provider": "github",
+      "owner": "Aegill",
+      "repo": "saltclient"
+    },
+    "win": { "target": "nsis" },
+    "mac": { "target": "dmg" },
+    "linux": { "target": "AppImage" }
+  },
+  "dependencies": {
+    "electron-store": "^8.1.0",
+    "electron-updater": "^6.3.4"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  }
+}
